@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="email_template_certificate" model="mail.template">
+        <field name="name">Certificate Email</field>
+        <field name="model_id" ref="model_elearn_certificate"/>
+        <field name="subject">Congratulations! Here is Your Certificate</field>
+        <field name="email_from">${(user.email or 'info@example.com')|safe}</field>
+        <field name="email_to">${object.enrollment_id.student_id.email|safe}</field>
+        <field name="body_html" type="html">
+            <![CDATA[
+                <p>Dear <strong>${object.student_name}</strong>,</p>
+                <p>Congratulations on successfully completing the <strong>${object.course_name}</strong> course!</p>
+                <p>Please find your attached certificate.</p>
+                <p>Thank you!</p>
+            ]]>
+        </field>
+        <field name="report_template" ref="online_course_manager.action_report_certificate"/>
+        <field name="report_name">${(object.course_name or '').replace(' ','_')}_Certificate</field>
+    </record>
+</odoo>

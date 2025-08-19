@@ -1,0 +1,65 @@
+<odoo>
+    <record id="view_order_form_inherit_amc" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.amc</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="AMC Details" name="amc_details">
+                    <group>
+                        <group>
+                            <field name="is_amc_quotation"/>
+                            <field name="amc_project_name"/>
+                            <field name="amc_lift_no"/>
+                            <field name="amc_units"/>
+                        </group>
+                        <group>
+                            <field name="amc_service_type"/>
+                            <field name="amc_frequency"/>
+                            <field name="amc_billing_plan"/>
+                        </group>
+                    </group>
+
+                    <separator string="AMC Periods"/>
+
+                    <!-- FIX: define tree + form views explicitly for the One2many -->
+                    <field name="amc_period_ids">
+                        <list string="AMC Periods" editable="bottom">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="amount"/>
+                            <field name="vat_percent"/>
+                            <field name="vat_amount" readonly="1"/>
+                            <field name="total_amount" readonly="1"/>
+                        </list>
+                        <form string="AMC Period">
+                            <group>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                                <field name="amount"/>
+                                <field name="vat_percent"/>
+                                <field name="vat_amount" readonly="1"/>
+                                <field name="total_amount" readonly="1"/>
+                            </group>
+                        </form>
+                    </field>
+
+                    <group>
+                        <field name="amc_total_amount" readonly="1"/>
+                        <field name="amc_total_vat" readonly="1"/>
+                        <field name="amc_grand_total" readonly="1"/>
+                    </group>
+
+                    <footer>
+                        <button name="action_create_amc_contract" type="object" class="btn-primary"
+                                string="Create AMC Contract" invisible="is_amc_quotation == False"/>
+                        <button name="action_view_amc_contracts" type="object"
+                                string="View AMC Contracts" invisible="amc_contract_count == 0"/>
+                        <label string="AMC Contracts:" for="amc_contract_count"/>
+                        <field name="amc_contract_count" readonly="1"/>
+                    </footer>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

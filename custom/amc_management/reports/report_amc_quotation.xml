@@ -1,0 +1,101 @@
+<odoo>
+  <template id="report_amc_quotation">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2 style="text-align:center;">MAINTENANCE CONTRACT</h2>
+
+            <!-- Reference & Date -->
+            <div>
+              <div><strong>Ref:</strong> <span t-esc="o.client_order_ref or ''"/></div>
+              <div><strong>Date:</strong> <span t-esc="o.date_order and o.date_order.date()"/></div>
+            </div>
+
+            <br/>
+
+            <!-- Customer -->
+            <div>
+              <strong>Customer:</strong>
+              <div t-esc="o.partner_id.name"/>
+              <div t-esc="o.partner_id.contact_address"/>
+            </div>
+
+            <br/>
+
+            <!-- Project details -->
+            <div>
+              <strong>Project Name:</strong> <span t-esc="o.amc_project_name or ''"/>
+              <span style="margin-left:30px;"></span>
+              <strong>Lift/Equipment No:</strong> <span t-esc="o.amc_lift_no or ''"/>
+            </div>
+
+            <div>
+              <strong>No. of Units:</strong> <span t-esc="o.amc_units"/>
+              <span style="margin-left:30px;"></span>
+              <strong>Type of Service:</strong>
+              <span t-esc="dict(o.fields_get(allfields=['amc_service_type'])['amc_service_type']['selection']).get(o.amc_service_type) if o.amc_service_type else ''"/>
+            </div>
+
+            <div>
+              <strong>Frequency of Service:</strong>
+              <span t-esc="dict(o.fields_get(allfields=['amc_frequency'])['amc_frequency']['selection']).get(o.amc_frequency) if o.amc_frequency else ''"/>
+              <span style="margin-left:30px;"></span>
+              <strong>Billing Plan:</strong>
+              <span t-esc="dict(o.fields_get(allfields=['amc_billing_plan'])['amc_billing_plan']['selection']).get(o.amc_billing_plan) if o.amc_billing_plan else ''"/>
+            </div>
+
+            <br/>
+
+            <!-- Contract Period Table -->
+            <h4>Contract Period &amp; Amount</h4>
+            <table class="table table-sm o_main_table">
+              <thead>
+                <tr>
+                  <th>From</th>
+                  <th>To</th>
+                  <th class="text-right">Contract Value</th>
+                  <th class="text-right">VAT %</th>
+                  <th class="text-right">VAT Amount</th>
+                  <th class="text-right">Total Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="o.amc_period_ids" t-as="l">
+                  <td t-esc="l.date_from"/>
+                  <td t-esc="l.date_to"/>
+                  <td class="text-right"><span t-esc="l.amount"/></td>
+                  <td class="text-right"><span t-esc="l.vat_percent"/></td>
+                  <td class="text-right"><span t-esc="l.vat_amount"/></td>
+                  <td class="text-right"><span t-esc="l.total_amount"/></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Totals -->
+            <div class="text-right">
+              <p><strong>Total:</strong> <span t-esc="o.amc_total_amount"/></p>
+              <p><strong>VAT Total:</strong> <span t-esc="o.amc_total_vat"/></p>
+              <p><strong>Grand Total:</strong> <span t-esc="o.amc_grand_total"/></p>
+            </div>
+
+            <br/>
+
+            <!-- Acknowledgement -->
+            <h4>Acknowledged &amp; Accepted By</h4>
+            <table class="table table-sm o_main_table">
+              <tr>
+                <td>Signature: ___________________________</td>
+                <td>Name: ___________________________</td>
+              </tr>
+              <tr>
+                <td>Title: ___________________________</td>
+                <td>Date: ___________________________</td>
+              </tr>
+            </table>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_football_coaches_tree" model="ir.ui.view">
+        <field name="name">football.coaches.tree</field>
+        <field name="model">football.coaches</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="experience"/>
+                <field name="license_type"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_football_coaches_form" model="ir.ui.view">
+        <field name="name">football.coaches.form</field>
+        <field name="model">football.coaches</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="experience"/>
+                        <field name="license_type"/>
+                    </group>
+                    <notebook>
+                        <page string="Teams">
+                            <field name="team_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="founded_date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_football_coaches" model="ir.actions.act_window">
+        <field name="name">Coaches</field>
+        <field name="res_model">football.coaches</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_football_coach_root"
+              name="Coaches"
+              parent="menu_football_root"
+              action="action_football_coaches"
+              sequence="30"/>
+
+</odoo>

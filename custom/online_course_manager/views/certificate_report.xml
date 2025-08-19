@@ -1,0 +1,32 @@
+<odoo>
+    <template id="report_certificate_document">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <h1 style="text-align: center;">Certificate of Completion</h1>
+                <br/>
+                <p style="text-align: center;">
+                    This is to certify that
+                    <br/>
+                    <strong><t t-esc="doc.student_name"/></strong>
+                    <br/>
+                    has successfully completed the course
+                    <br/>
+                    <strong><t t-esc="doc.course_name"/></strong>
+                    <br/>
+                    on <t t-esc="doc.date_issued"/>.
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <!-- Define the report -->
+    <report
+        id="action_report_certificate"
+        model="elearn.certificate"
+        string="Certificate"
+        report_type="qweb-pdf"
+        name="online_course_manager.report_certificate_document"
+        file="online_course_manager.report_certificate_document"
+        print_report_name="'Certificate - %s' % (object.student_name)"
+    />
+</odoo>

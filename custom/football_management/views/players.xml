@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_football_players_kanban" model="ir.ui.view">
+        <field name="name">football.players.kanban</field>
+        <field name="model">football.players</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="position"/>
+                <field name="foot"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="o_kanban_details">
+                                <strong>
+                                    <field name="name"/>
+                                </strong>
+                                <br/>
+                                Age:
+                                <field name="age"/>
+                                <br/>
+                                Gender:
+                                <field name="gender"/>
+                                <br/>
+                                Position:
+                                <field name="position"/>
+                                <br/>
+                                Foot:
+                                <field name="foot"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_football_players_tree" model="ir.ui.view">
+        <field name="name">football.players.tree</field>
+        <field name="model">football.players</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="position"/>
+                <field name="foot"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_football_players_form" model="ir.ui.view">
+        <field name="name">football.players.form</field>
+        <field name="model">football.players</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="age"/>
+                            <field name="gender"/>
+                            <field name="position"/>
+                        </group>
+                        <group>
+                            <field name="foot"/>
+                            <field name="note"/>
+                            <field name="image"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="players_action" model="ir.actions.act_window">
+        <field name="name">Players</field>
+        <field name="res_model">football.players</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new player of your club.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_football_root"
+              name="Football"
+              sequence="10"/>
+
+    <menuitem id="menu_football_player_root"
+              name="Players"
+              parent="menu_football_root"
+              sequence="10"/>
+
+    <menuitem id="menu_football_player"
+              name="Players"
+              parent="menu_football_player_root"
+              action="players_action"
+              sequence="10"/>
+
+</odoo>

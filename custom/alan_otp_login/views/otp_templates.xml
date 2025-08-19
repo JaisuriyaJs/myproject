@@ -1,0 +1,27 @@
+<odoo>
+  <template id="otp_login_page" name="OTP Login Page">
+    <div class="container mt-5 mb-5">
+      <h2>Login with OTP</h2>
+      <input type="text" id="phone" placeholder="Enter phone number"/><br/><br/>
+      <button onclick="sendOtp()">Send OTP</button>
+      <br/><br/>
+      <input type="text" id="otp" placeholder="Enter OTP"/><br/><br/>
+      <button onclick="verifyOtp()">Verify & Login</button>
+      <script>
+        function sendOtp() {
+          var phone = document.getElementById('phone').value;
+          odoo.jsonRpc('/web/otp/send', 'call', {'phone': phone}).then(function(res){
+            alert('OTP sent');
+          });
+        }
+        function verifyOtp() {
+          var otp = document.getElementById('otp').value;
+          odoo.jsonRpc('/web/otp/verify', 'call', {'otp': otp}).then(function(res){
+            if(res.status == 'success'){ location.href='/'; }
+            else{ alert('Invalid OTP'); }
+          });
+        }
+      </script>
+    </div>
+  </template>
+</odoo>

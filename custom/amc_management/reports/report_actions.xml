@@ -1,0 +1,24 @@
+<odoo>
+    <!-- AMC Quotation Report -->
+    <report
+        id="action_report_amc_quotation"
+        model="sale.order"
+        string="AMC Quotation"
+        report_type="qweb-pdf"
+        name="amc_management.report_amc_quotation"
+        file="amc_management.report_amc_quotation"
+        print_report_name="'AMC_Quotation_' + (object.name or 'SO')"
+    />
+
+    <!-- AMC Contract Report -->
+    <report
+        id="action_report_amc_contract"
+        model="amc.contract"
+        string="AMC Contract"
+        report_type="qweb-pdf"
+        name="amc_management.report_amc_contract"
+        file="amc_management.report_amc_contract"
+        print_report_name="'AMC_Contract_' + (object.name or 'AMC')"
+    />
+</odoo>
+

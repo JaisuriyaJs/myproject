@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_online_course,access_online_course,model_online_course,,1,1,1,1
+access_online_lesson,access_online_lesson,model_online_lesson,,1,1,1,1
+access_online_quiz,access_online_quiz,model_online_quiz,,1,1,1,1
+access_online_question,access_online_question,model_online_question,,1,1,1,1
+access_elearn_student,access_elearn_student,model_elearn_student,,1,1,1,1
+access_elearn_enrollment,access_elearn_enrollment,model_elearn_enrollment,,1,1,1,1
+access_elearn_certificate,access_elearn_certificate,model_elearn_certificate,,1,1,1,1
+access_elearn_certificate_user,access.elearn.certificate.user,model_elearn_certificate,base.group_portal,1,0,0,0

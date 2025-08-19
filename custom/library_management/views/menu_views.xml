@@ -1,0 +1,37 @@
+<odoo>
+    <menuitem id="menu_library_root" name="Library" sequence="5"/>
+
+    <menuitem id="menu_library_configuration"
+              name="Configuration"
+              parent="menu_library_root"/>
+
+    <menuitem id="menu_library_books"
+              name="Books"
+              parent="menu_library_root"
+              action="action_library_book"/>
+
+    <menuitem id="menu_library_members" name="Members"
+              parent="menu_library_root"
+              action="action_library_member"/>
+
+    <menuitem id="menu_book_category" name="Book Categories"
+              parent="menu_library_configuration"
+              action="action_book_category"/>
+
+    <menuitem id="menu_library_transactions"
+              name="Transactions"
+              parent="menu_library_root"
+              action="action_library_transaction"/>
+
+    <!-- Menu Items -->
+<!--    <menuitem id="menu_library_barcode_root"-->
+<!--              name="Barcode Operations"-->
+<!--              parent="menu_library_root"-->
+<!--              sequence="10"/>-->
+
+<!--    <menuitem id="menu_library_barcode_scanner"-->
+<!--              name="Barcode Scanner"-->
+<!--              parent="menu_library_barcode_root"-->
+<!--              action="action_library_barcode_scanner"-->
+<!--              sequence="20"/>-->
+</odoo>

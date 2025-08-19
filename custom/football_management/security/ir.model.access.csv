@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_football_players,account.football.players,model_football_players,,1,1,1,1
+access_football_teams,football.teams,model_football_teams,,1,1,1,1
+access_football_coaches,football.coaches,model_football_coaches,,1,1,1,1
+access_football_matches,football.matches,model_football_matches,,1,1,1,1
+access_football_player_stats,football.player.stats,model_football_player_stats,,1,1,1,1
+access_football_tournaments,football.tournaments,model_football_tournaments,,1,1,1,1

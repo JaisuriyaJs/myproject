@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Quiz Form -->
+    <record id="view_form_online_quiz" model="ir.ui.view">
+        <field name="name">online.quiz.form</field>
+        <field name="model">online.quiz</field>
+        <field name="arch" type="xml">
+            <form string="Quiz">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="lesson_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Questions">
+                            <field name="question_ids">
+                                <list editable="bottom">
+                                    <field name="question_text"/>
+                                    <field name="option_a"/>
+                                    <field name="option_b"/>
+                                    <field name="option_c"/>
+                                    <field name="option_d"/>
+                                    <field name="correct_option"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Quiz List -->
+    <record id="view_list_online_quiz" model="ir.ui.view">
+        <field name="name">online.quiz.list</field>
+        <field name="model">online.quiz</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="lesson_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Quiz Action -->
+    <record id="action_online_quiz" model="ir.actions.act_window">
+        <field name="name">Quizzes</field>
+        <field name="res_model">online.quiz</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_online_quiz" name="Quizzes" parent="menu_online_course_main" action="action_online_quiz"/>
+</odoo>

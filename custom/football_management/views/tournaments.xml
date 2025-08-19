@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_football_tournaments_tree" model="ir.ui.view">
+        <field name="name">football.tournaments.tree</field>
+        <field name="model">football.tournaments</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_football_tournaments_form" model="ir.ui.view">
+        <field name="name">football.tournaments.form</field>
+        <field name="model">football.tournaments</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                    </group>
+                    <notebook>
+                        <page string="Participating Teams">
+                            <field name="team_ids" widget="many2many_tags"/>
+                        </page>
+                        <page string="Matches">
+                            <field name="match_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="match_date"/>
+                                    <field name="home_team_id"/>
+                                    <field name="away_team_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_football_tournaments" model="ir.actions.act_window">
+        <field name="name">Tournaments</field>
+        <field name="res_model">football.tournaments</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_football_tournament_root"
+              name="Tournaments"
+              parent="menu_football_root"
+              action="action_football_tournaments"
+              sequence="60"/>
+
+</odoo>

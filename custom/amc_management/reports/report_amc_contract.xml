@@ -1,0 +1,72 @@
+<odoo>
+  <template id="report_amc_contract">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2 style="text-align:center;">AMC CONTRACT</h2>
+
+            <div>
+              <strong>Contract No:</strong> <span t-esc="o.name"/>
+              <span style="margin-left:30px;"></span>
+              <strong>Customer:</strong> <span t-esc="o.partner_id.display_name"/>
+            </div>
+
+            <div>
+              <strong>Project:</strong> <span t-esc="o.project_name or ''"/>
+              <span style="margin-left:30px;"></span>
+              <strong>Lift/Equip No:</strong> <span t-esc="o.lift_no or ''"/>
+            </div>
+
+            <div>
+              <strong>Service Type:</strong>
+              <span t-esc="dict(o.fields_get(allfields=['service_type'])['service_type']['selection']).get(o.service_type) if o.service_type else ''"/>
+              <span style="margin-left:30px;"></span>
+              <strong>Frequency:</strong>
+              <span t-esc="dict(o.fields_get(allfields=['frequency'])['frequency']['selection']).get(o.frequency) if o.frequency else ''"/>
+            </div>
+
+            <div>
+              <strong>Billing Plan:</strong>
+              <span t-esc="dict(o.fields_get(allfields=['billing_plan'])['billing_plan']['selection']).get(o.billing_plan) if o.billing_plan else ''"/>
+              <span style="margin-left:30px;"></span>
+              <strong>Units:</strong> <span t-esc="o.units"/>
+            </div>
+
+            <br/>
+
+            <h4>Contract Periods</h4>
+            <table class="table table-sm o_main_table">
+              <thead>
+                <tr>
+                  <th>From</th>
+                  <th>To</th>
+                  <th class="text-right">Contract Value</th>
+                  <th class="text-right">VAT %</th>
+                  <th class="text-right">VAT Amount</th>
+                  <th class="text-right">Total Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="o.contract_line_ids" t-as="l">
+                  <td t-esc="l.date_from"/>
+                  <td t-esc="l.date_to"/>
+                  <td class="text-right"><span t-esc="l.amount"/></td>
+                  <td class="text-right"><span t-esc="l.vat_percent"/></td>
+                  <td class="text-right"><span t-esc="l.vat_amount"/></td>
+                  <td class="text-right"><span t-esc="l.total_amount"/></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="text-right">
+              <p><strong>Total:</strong> <span t-esc="o.total_amount"/></p>
+              <p><strong>VAT Total:</strong> <span t-esc="o.total_vat"/></p>
+              <p><strong>Grand Total:</strong> <span t-esc="o.grand_total"/></p>
+            </div>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

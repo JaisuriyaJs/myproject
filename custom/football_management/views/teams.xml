@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_football_teams_tree" model="ir.ui.view">
+        <field name="name">football.teams.tree</field>
+        <field name="model">football.teams</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="coach_id"/>
+                <field name="founded_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_football_teams_form" model="ir.ui.view">
+        <field name="name">football.teams.form</field>
+        <field name="model">football.teams</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="coach_id"/>
+                        <field name="founded_date"/>
+                        <field name="logo"/>
+                    </group>
+                    <notebook>
+                        <page string="Players">
+                            <field name="player_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="age"/>
+                                    <field name="position"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_football_teams" model="ir.actions.act_window">
+        <field name="name">Teams</field>
+        <field name="res_model">football.teams</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_football_team_root"
+              name="Teams"
+              parent="menu_football_root"
+              action="action_football_teams"
+              sequence="20"/>
+
+</odoo>

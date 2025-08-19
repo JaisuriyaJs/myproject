@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_form_elearn_certificate" model="ir.ui.view">
+        <field name="name">elearn.certificate.form</field>
+        <field name="model">elearn.certificate</field>
+        <field name="arch" type="xml">
+            <form string="Certificate">
+                <sheet>
+                    <group>
+                        <field name="student_name"/>
+                        <field name="course_name"/>
+                        <field name="date_issued"/>
+                    </group>
+                    <footer>
+                        <button name="action_print_certificate"
+                                string="Print Certificate"
+                                type="object"
+                                class="btn-primary"/>
+                        <button name="action_send_certificate_email"
+                                string="Send Certificate by Email"
+                                type="object"
+                                class="btn-secondary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Certificate Action -->
+    <record id="action_elearn_certificate" model="ir.actions.act_window">
+        <field name="name">Certificates</field>
+        <field name="res_model">elearn.certificate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_elearn_certificate_main"
+              name="Certificates"
+              parent="menu_online_course_root"
+              />
+
+    <menuitem id="menu_elearn_certificate_certificate"
+              name="Certificates"
+              parent="menu_elearn_certificate_main"
+              action="action_elearn_certificate"/>
+
+</odoo>

@@ -1,0 +1,9 @@
+<odoo>
+    <record id="seq_amc_contract" model="ir.sequence">
+        <field name="name">AMC Contract</field>
+        <field name="code">amc.contract</field>
+        <field name="prefix">AMC/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

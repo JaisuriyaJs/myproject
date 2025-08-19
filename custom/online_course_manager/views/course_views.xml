@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_form_online_course" model="ir.ui.view">
+        <field name="name">online.course.form</field>
+        <field name="model">online.course</field>
+        <field name="arch" type="xml">
+            <form string="Course">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                        </group>
+                        <group>
+                            <field name="category"/>
+                            <field name="difficulty"/>
+                            <field name="instructor_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lessons">
+                            <field name="lesson_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_list_online_course" model="ir.ui.view">
+        <field name="name">online.course.list</field>
+        <field name="model">online.course</field>
+        <field name="arch" type="xml">
+            <list string="Courses">
+                <field name="name"/>
+                <field name="lesson_ids"/>
+                <field name="category"/>
+                <field name="difficulty"/>
+                <field name="instructor_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_online_course" model="ir.actions.act_window">
+        <field name="name">Courses</field>
+        <field name="res_model">online.course</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first online course.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_online_course_root" name="E-learning"/>
+    <menuitem id="menu_online_course_main" name="Courses" parent="menu_online_course_root"/>
+    <menuitem id="menu_online_course_courses" name="Manage Courses" parent="menu_online_course_main" action="action_online_course"/>
+</odoo>

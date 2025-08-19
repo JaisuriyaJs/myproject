@@ -1,0 +1,105 @@
+<odoo>
+    <record id="view_amc_contract_tree" model="ir.ui.view">
+        <field name="name">amc.contract.tree</field>
+        <field name="model">amc.contract</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="project_name"/>
+                <field name="lift_no"/>
+                <field name="units"/>
+                <field name="grand_total"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_amc_contract_form" model="ir.ui.view">
+        <field name="name">amc.contract.form</field>
+        <field name="model">amc.contract</field>
+        <field name="arch" type="xml">
+            <form string="AMC Contract">
+                <header>
+                    <!-- Replace old states="" with invisible conditions -->
+                    <button name="action_set_active" type="object" string="Set Active"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_set_expired" type="object" string="Set Expired"
+                            invisible="state != 'active'"/>
+                    <button name="action_set_cancelled" type="object" string="Cancel"
+                            invisible="not (state == 'active' or state == 'draft')"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,expired,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="order_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="project_name"/>
+                            <field name="lift_no"/>
+                            <field name="units"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="service_type"/>
+                            <field name="frequency"/>
+                        </group>
+                        <group>
+                            <field name="billing_plan"/>
+                            <field name="currency_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Periods">
+                            <field name="contract_line_ids">
+                                <list editable="bottom">
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="amount"/>
+                                    <field name="vat_percent"/>
+                                    <field name="vat_amount" readonly="1"/>
+                                    <field name="total_amount" readonly="1"/>
+                                </list>
+                            </field>
+                            <group>
+                                <field name="total_amount" readonly="1"/>
+                                <field name="total_vat" readonly="1"/>
+                                <field name="grand_total" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_amc_contract_search" model="ir.ui.view">
+        <field name="name">amc.contract.search</field>
+        <field name="model">amc.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter string="Active" name="active" domain="[('state','=','active')]"/>
+                <filter string="Expired" name="expired" domain="[('state','=','expired')]"/>
+                <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_amc_contract" model="ir.actions.act_window">
+        <field name="name">AMC Contracts</field>
+        <field name="res_model">amc.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_amc_root" name="AMC"/>
+    <menuitem id="menu_amc_contracts" name="Contracts" parent="menu_amc_root" action="action_amc_contract"/>
+</odoo>
+

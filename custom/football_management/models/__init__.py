@@ -1,0 +1,11 @@
+# from . import players
+# from . import teams
+# from . import coach
+# from . import matches
+# from . import player_stat
+# from . import tournaments
+# from . import award
+# from . import injury
+# from . import referee
+# from . import scouting
+# from . import training
